@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>K Usha | Python Full Stack Developer Portfolio</title>
+  <meta name="description" content="Professional portfolio of K Usha, Python Full Stack Developer and Django Developer specializing in high-performance web applications, Django systems, and Machine Learning.">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Toast Notification -->
+  <div id="toast-container"></div>
+
+  <!-- Header / Navigation -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#" class="nav-logo">
+        <span class="gradient-text">K</span> Usha.
+      </a>
+      <button class="mobile-nav-toggle" aria-label="Toggle Navigation">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <nav class="nav-menu">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">About & Skills</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#contact" class="nav-link">Contact</a>
+        <button id="admin-trigger-btn" class="nav-btn-admin"><i class="fa-solid fa-lock"></i> Admin</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero-section">
+    <div class="hero-bg-glow"></div>
+    <div class="hero-container">
+      <div class="hero-content">
+        <span class="hero-subtitle">WELCOME TO MY PORTFOLIO</span>
+        <h1 class="hero-title">Building Scalable <span class="gradient-text">Python & Django Apps</span></h1>
+        <p class="hero-description">
+          I am a passionate <strong class="typed-text">Python Full Stack Developer</strong> focused on building clean backend logic, integrated databases, and dynamic web interfaces.
+        </p>
+        <div class="hero-cta">
+          <a href="#projects" class="btn btn-primary">Explore Work</a>
+          <a href="#" class="btn btn-secondary" onclick="window.showToast('Download initiated: K_Usha_Resume.pdf', 'success'); return false;"><i class="fa-solid fa-file-arrow-down"></i> Download Resume</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="visual-card">
+          <div class="card-header">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+            <span class="card-tab">django-server.py</span>
+          </div>
+          <div class="card-body console-log">
+            <p class="console-line"><span class="c-purple">k-usha</span> <span class="c-gray">on</span> <span class="c-blue">main</span></p>
+            <p class="console-line"><span class="c-green">$</span> python manage.py runserver</p>
+            <p class="console-line c-cyan">> Django version 5.0, using settings 'portfolio.settings'</p>
+            <p class="console-line c-cyan">> Database connection: MongoDB connected successfully.</p>
+            <p class="console-line c-yellow">> Starting development server at http://127.0.0.1:8000/</p>
+            <p class="console-line c-green">> ready to deploy backend models!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About & Skills Section -->
+  <section id="about" class="about-section">
+    <div class="section-header">
+      <h2 class="section-title">About & <span class="gradient-text">Skills</span></h2>
+      <p class="section-subtitle">A brief overview of my technical profile, background, and tools I use daily.</p>
+    </div>
+    <div class="about-container">
+      <div class="about-bio">
+        <h3>About Me</h3>
+        <p><strong>Career Objective:</strong> To work in a challenging and growth-oriented environment as a Python Full Stack or Django Developer, leveraging my skills in database operations, machine learning integrations, and dynamic layouts to deliver high-performance enterprise applications.</p>
+        <p><strong>Educational Background:</strong> Bachelor of Technology in Computer Science & Engineering. Extensive training in database design, data structures, backend engineering, and web development frameworks.</p>
+        <p><strong>Interests:</strong> Python Web Frameworks, Computer Vision & Machine Learning Applications, NoSQL Schemas (MongoDB), Agile Software Workflows, and open-source contributions.</p>
+        <div class="bio-stats">
+          <div class="stat-item">
+            <span class="stat-number">B.Tech</span>
+            <span class="stat-label">Education</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">5+</span>
+            <span class="stat-label">Core Projects</span>
+          </div>
+        </div>
+      </div>
+      <div class="skills-wrapper">
+        <div class="skills-categories-nav">
+          <button class="skill-cat-btn active" data-category="all">All Skills</button>
+          <button class="skill-cat-btn" data-category="Languages">Languages</button>
+          <button class="skill-cat-btn" data-category="Frontend">Frontend</button>
+          <button class="skill-cat-btn" data-category="Backend">Backend</button>
+          <button class="skill-cat-btn" data-category="Tools">Tools</button>
+        </div>
+        <div id="skills-grid" class="skills-grid">
+          <!-- Dynamically populated skills -->
+          <div class="skills-loading">Loading technical skills...</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="projects-section">
+    <div class="section-header">
+      <h2 class="section-title">Featured <span class="gradient-text">Projects</span></h2>
+      <p class="section-subtitle">A collection of items I've built using frontend, backend, and relational schemas.</p>
+    </div>
+    <div class="portfolio-container">
+      <!-- Category Filter -->
+      <div class="projects-filter">
+        <button class="filter-btn active" data-filter="All">All Work</button>
+        <button class="filter-btn" data-filter="Fullstack">Fullstack</button>
+        <button class="filter-btn" data-filter="Frontend">Frontend</button>
+        <button class="filter-btn" data-filter="Backend">Backend</button>
+      </div>
+
+      <!-- Projects Grid -->
+      <div id="projects-grid" class="projects-grid">
+        <!-- Dynamically populated projects -->
+        <div class="projects-loading">Fetching portfolio database items...</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact-section">
+    <div class="section-header">
+      <h2 class="section-title">Let's <span class="gradient-text">Collaborate</span></h2>
+      <p class="section-subtitle">Have an interesting project in mind or want to hire me? Get in touch!</p>
+    </div>
+    <div class="contact-container">
+      <div class="contact-info">
+        <div class="info-card">
+          <div class="info-icon"><i class="fa-solid fa-envelope"></i></div>
+          <div class="info-details">
+            <h4>Email Me</h4>
+            <p>k.usha.developer@gmail.com</p>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+          <div class="info-details">
+            <h4>Location</h4>
+            <p>Hyderabad, India</p>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-icon"><i class="fa-solid fa-hashtag"></i></div>
+          <div class="info-details">
+            <h4>Social Channels</h4>
+            <div class="info-socials">
+              <a href="https://github.com/k-usha" target="_blank" rel="noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+              <a href="https://linkedin.com/in/k-usha" target="_blank" rel="noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+              <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form-wrapper">
+        <form id="contact-form" class="contact-form">
+          <div class="form-group-row">
+            <div class="form-group">
+              <label for="contact-name">Name</label>
+              <input type="text" id="contact-name" name="name" placeholder="John Doe" required>
+            </div>
+            <div class="form-group">
+              <label for="contact-email">Email</label>
+              <input type="email" id="contact-email" name="email" placeholder="john@example.com" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="contact-subject">Subject</label>
+            <input type="text" id="contact-subject" name="subject" placeholder="Project Inquiry" required>
+          </div>
+          <div class="form-group">
+            <label for="contact-message">Message</label>
+            <textarea id="contact-message" name="message" rows="5" placeholder="Tell me more about your requirements..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-submit">
+            <span>Send Message</span>
+            <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <p>&copy; 2026 K Usha. All Rights Reserved.</p>
+      <p>Powered by Python, Django, MongoDB & SQLite.</p>
+    </div>
+  </footer>
+
+  <!-- ADMIN DASHBOARD MODAL -->
+  <div id="admin-modal" class="modal">
+    <div class="modal-content glass-card">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-user-gear"></i> Admin Workspace</h3>
+        <button class="modal-close">&times;</button>
+      </div>
+      
+      <!-- Login State -->
+      <div id="admin-auth-panel" class="modal-body auth-panel">
+        <p>Access requires developer credential validation.</p>
+        <div class="form-group">
+          <label for="admin-passcode">Developer Passcode</label>
+          <input type="password" id="admin-passcode" placeholder="Enter key (default: admin123)">
+        </div>
+        <button id="admin-login-btn" class="btn btn-primary w-full">Unlock Dashboard</button>
+      </div>
+
+      <!-- Dashboard State (Hidden by default) -->
+      <div id="admin-dashboard-panel" class="modal-body dashboard-panel hidden">
+        <div class="dashboard-tabs">
+          <button class="dash-tab active" data-target="manage-projects">Manage Projects</button>
+          <button class="dash-tab" data-target="manage-messages">Contact Messages (<span id="message-badge">0</span>)</button>
+        </div>
+
+        <!-- Tab 1: Manage Projects -->
+        <div id="manage-projects" class="dash-tab-content">
+          <div class="dash-actions">
+            <button id="add-project-btn" class="btn btn-success btn-sm"><i class="fa-solid fa-plus"></i> New Project</button>
+            <button id="admin-logout-btn" class="btn btn-danger btn-sm"><i class="fa-solid fa-right-from-bracket"></i> Lock</button>
+          </div>
+
+          <!-- Project Form (Collapsible/Hidden by default) -->
+          <form id="project-form" class="project-form hidden">
+            <h4 id="project-form-title">Create Portfolio Project</h4>
+            <input type="hidden" id="project-id">
+            <div class="form-group-row">
+              <div class="form-group">
+                <label for="proj-title">Project Title</label>
+                <input type="text" id="proj-title" placeholder="Project Name" required>
+              </div>
+              <div class="form-group">
+                <label for="proj-category">Category</label>
+                <select id="proj-category" required>
+                  <option value="Fullstack">Fullstack</option>
+                  <option value="Frontend">Frontend</option>
+                  <option value="Backend">Backend</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="proj-description">Description</label>
+              <textarea id="proj-description" rows="3" placeholder="Brief summary of project technologies and mechanics" required></textarea>
+            </div>
+            <div class="form-group">
+              <label for="proj-tags">Tech Stack (comma-separated)</label>
+              <input type="text" id="proj-tags" placeholder="e.g. React, Node.js, Express, SQLite" required>
+            </div>
+            <div class="form-group">
+              <label for="proj-image">Image URL</label>
+              <input type="url" id="proj-image" placeholder="https://unsplash.com/photos/..." required>
+            </div>
+            <div class="form-group-row">
+              <div class="form-group">
+                <label for="proj-live">Live Preview URL</label>
+                <input type="text" id="proj-live" placeholder="#" value="#">
+              </div>
+              <div class="form-group">
+                <label for="proj-github">GitHub Repository URL</label>
+                <input type="text" id="proj-github" placeholder="#" value="#">
+              </div>
+            </div>
+            <div class="form-form-actions">
+              <button type="submit" id="save-project-btn" class="btn btn-primary btn-sm">Save Project</button>
+              <button type="button" id="cancel-project-btn" class="btn btn-secondary btn-sm">Cancel</button>
+            </div>
+          </form>
+
+          <div class="table-responsive">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Title</th>
+                  <th>Category</th>
+                  <th>Tech Stack</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-projects-list">
+                <!-- Dynamically populated projects -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 2: Manage Messages -->
+        <div id="manage-messages" class="dash-tab-content hidden">
+          <div class="messages-list" id="admin-messages-list">
+            <!-- Dynamically populated contact entries -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
